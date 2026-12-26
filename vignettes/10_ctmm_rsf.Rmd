@@ -169,9 +169,11 @@ The `rsf.fit` and `rsf.select` functions will iterate until a default 1% error t
 # How many points do you need for an IID RSF estimate?
 
 # iRSF without autocorrelation: iterates until the default 1% error threshold
+tictoc::tic()
 RSF.IID <- rsf.fit(DATA, KDE, R = R)
 ## assuming independently sampled data (sampling "available" points)
 ## verbose shows change in log likelihood and betas
+tictoc::toc()  # 2319.263 sec elapsed (~38.7 min)
 save(RSF.IID, file = "data/tapir_rsf-iid.rda")
 
 ```
