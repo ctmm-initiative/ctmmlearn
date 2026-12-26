@@ -15,3 +15,5 @@ To download, click the green "Code" button and then click "Download ZIP".
 | vignettes | Contains Markdown (.Rmd) files for all vignettes available |
 | scripts | Contains working scripts for all vignettes available, earlier versions of learning materials, and scripts without corresponding vignettes |
 | data | Example datasets and outputs used in the learning materials |
+
+*Last updated: 12-26-2026*

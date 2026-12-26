@@ -98,6 +98,14 @@ plot(buffalo, col = COL, main = "Spatial color separation")
 help("color")
 ## You can color by sunlight, moonlight, season, time, ...
 
+# For example, plot brown pelican data by time (blue to red with increasing time)
+data(pelican)  # load internal pelican data
+pelican <- tbind(pelican)  # merge multiple deployments (ARGOS and GPS)
+
+# Plot pelican with temporally-gradient colors
+COL2 <- color(pelican, by = "time")
+plot(pelican, col = COL2, error = FALSE, main = "Color tracks by time")
+
 
 ####################
 # PROJECTIONS

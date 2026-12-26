@@ -224,6 +224,21 @@ plot(buffalo, col = COL, main = "Spatial color separation")
 
 ```
 
+In comparison to the individual buffalo, we can also color the data points by time, from blue to red as time increases. Here, we will use GPS and ARGOS data on a brown pelican (*Pelecanus occidentalis*) to demonstrate coloring plotted telemetry data by time. Because there are 2 sets of data for a single individual, we use the `tbind()` function to merge the multiple deployments.
+
+```{r color2}
+
+data(pelican)  # load internal pelican data
+pelican <- tbind(pelican)  # merge multiple deployments
+
+# Plot pelican with temporally-gradient colors
+COL2 <- color(pelican, by = "time")
+plot(pelican, col = COL2, error = FALSE, main = "Color tracks by time")
+
+```
+
+We can see that the pelican flew along a certain path, then turned and retraced their path. For the rest of this vignette, we will continue using the buffalo data.
+
 ### Projections
 
 To work with spatial data accurately, we need Coordinate Reference Systems (CRS), and in the case of tracking data, we are working with a planimetric CRS: Earth’s coordinates are projected onto a two-dimensional planar surface. Ideally, we want a projection without distortion, so that it is tangent to where the map is on the globe. Using a projection that is locally flat over your data will minimize distortion; the further out in projection, the more distorted. Generally, it is good to use local projections, unless we want to work with remote sensing data, in which case, we may want to reproject our data to match the remote sensing product.
